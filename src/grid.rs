@@ -3,10 +3,12 @@ use super::*;
 use crate::res::str as tr;
 use day::Key;
 
+// HarmonyOS builds for `aarch64-unknown-linux-ohos`, so `target_os = "linux"` alone would
+// give its phones and tablets the desktop's click-to-select grid.
 pub(super) const DESKTOP: bool = cfg!(any(
     target_os = "macos",
     target_os = "windows",
-    target_os = "linux"
+    all(target_os = "linux", not(target_env = "ohos"))
 ));
 const SIZES: [f64; 9] = [52., 68., 86., 104., 126., 160., 208., 272., 360.];
 const CLICK_SELECT: bool = DESKTOP || cfg!(target_arch = "wasm32");
