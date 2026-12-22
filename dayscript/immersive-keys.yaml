@@ -1,0 +1,22 @@
+on_failure: stop
+flow:
+  - wait_for: { id: art_count, timeout_secs: 30 }
+  - wait_for: { id: "photo:0" }
+  - double_tap: { id: "photo:0", only_on: [macos, windows, linux, web-dom] }
+  - tap: { id: "photo:0", only_on: [ios-uikit, android-material, harmony-arkui] }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - tap: { id: zoom_canvas }
+  - assert_visible: { id: zoom_canvas }
+  - pause: { secs: 1.6 }
+  - key: { key: ArrowRight }
+  - pause: { secs: 0.8 }
+  - screenshot: key_full
+  - key: { key: Escape }
+  - pause: { secs: 1.4 }
+  - assert_visible: { id: zoom_canvas }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Vincent van Gogh", title: "The Starry Night", date: "1889" } }
+  - key: { key: ArrowLeft }
+  - pause: { secs: 0.6 }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Katsushika Hokusai", title: "The Great Wave off Kanagawa", date: "1830" } }
+  - key: { key: Escape }
+  - wait_for: { id: art_count }

@@ -1,0 +1,18 @@
+[package]
+name = "day-part-photo-library"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[dependencies]
+day-async = "0.*"
+[build-dependencies]
+cc = "1"
+[target.'cfg(target_os="android")'.dependencies]
+day-platform-android = "0.*"
+day-part-permissions = "0.*"
+[package.metadata.day.android]
+java = ["src/DayPhotos.java"]
+[package.metadata.day.ios]
+frameworks = ["Photos", "UIKit", "ImageIO"]
+[package.metadata.day.macos]
+frameworks = ["Photos", "AppKit", "ImageIO"]

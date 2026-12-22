@@ -1,0 +1,53 @@
+# Use the optional museum collection only. Dispatch through actual desktop focus.
+on_failure: stop
+flow:
+  - wait_for: { id: art, timeout_secs: 15 }
+  - tap: { id: art }
+  - wait_for: { id: "photo:0" }
+  - assert_text: { id: heading, key: art }
+  - pause: { secs: 1 }
+  - key: { key: ArrowRight }
+  - key: { key: ArrowDown }
+  - pause: { secs: 0.4 }
+  - screenshot: grid_selection
+  - key: { key: Enter }
+  - wait_for: { id: viewer_ready, timeout_secs: 15 }
+  - assert_visible: { id: art_title }
+  - screenshot: key_open
+  - key: { key: ArrowRight }
+  - pause: { secs: 0.4 }
+  - wait_for: { id: viewer_ready, timeout_secs: 15 }
+  - screenshot: key_next
+  - key: { key: ArrowLeft }
+  - pause: { secs: 0.4 }
+  - wait_for: { id: viewer_ready, timeout_secs: 15 }
+  - key: { key: Escape }
+  - wait_for: { id: art_count }
+  - key: { key: PageDown }
+  - pause: { secs: 0.2 }
+  - key: { key: PageUp }
+  - key: { key: End }
+  - pause: { secs: 0.6 }
+  - screenshot: key_end
+  - key: { key: Home }
+  - wait_for: { id: "photo:0" }
+  - key: { key: Enter }
+  - wait_for: { id: viewer_ready, timeout_secs: 15 }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Katsushika Hokusai", title: "The Great Wave off Kanagawa", date: "1830" } }
+  - key: { key: ArrowRight }
+  - wait_for: { id: viewer_ready, timeout_secs: 15 }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Vincent van Gogh", title: "The Starry Night", date: "1889" } }
+  - key: { key: ArrowUp }
+  - wait_for: { id: viewer_ready, timeout_secs: 15 }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Katsushika Hokusai", title: "The Great Wave off Kanagawa", date: "1830" } }
+  - key: { key: Escape }
+  - wait_for: { id: art_count }
+  - toolbar: { item: "day::search", text: "Monet", submit: true }
+  - pause: { secs: 0.4 }
+  - pause: { secs: 0.4 }
+  - key: { key: Enter }
+  - wait_for: { id: viewer_ready, timeout_secs: 8 }
+  - assert_visible: { id: art_title }
+  - screenshot: key_search
+  - key: { key: Escape }
+  - wait_for: { id: art_count }

@@ -1,0 +1,11 @@
+on_failure: stop
+flow:
+  - wait_for: { id: art_count, timeout_secs: 30 }
+  - toolbar: { item: settings }
+  - pause: { secs: 1.2 }
+  - wait_for: { id: theme_picker }
+  - assert_visible: { id: language_picker }
+  - assert_visible: { id: show_captions }
+  - assert_visible: { id: double_tap_zoom }
+  - screenshot: { name: settings, window: day.preferences, only_on: [macos, windows, linux] }
+  - screenshot: { name: settings, skip_on: [macos, windows, linux] }

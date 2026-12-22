@@ -1,0 +1,42 @@
+# Public gallery only. Run at tablet or desktop width for the trailing pane.
+on_failure: stop
+flow:
+  - wait_for: { id: art_count, timeout_secs: 30 }
+  - wait_for: { id: "photo:0" }
+  - double_tap: { id: "photo:0", only_on: [macos, windows, linux, web-dom] }
+  - tap: { id: "photo:0", only_on: [ios-uikit, android-material, harmony-arkui] }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - drag: { id: zoom_canvas, from: [36, 105], to: [192, 110], steps: 8 }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Katsushika Hokusai", title: "The Great Wave off Kanagawa", date: "1830" } }
+  - toolbar: { item: photo_info, on: true }
+  - wait_for: { id: details_page }
+  - pause: { secs: 0.8 }
+  - assert_visible: { id: zoom_canvas }
+  - drag: { id: zoom_canvas, from: [155, 110], to: [121, 108], steps: 5 }
+  - pause: { secs: 0.2 }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Katsushika Hokusai", title: "The Great Wave off Kanagawa", date: "1830" } }
+  - screenshot: inspector_wave
+  - drag: { id: zoom_canvas, from: [192, 110], to: [36, 105], steps: 8 }
+  - pause: { secs: 1.6 }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Vincent van Gogh", title: "The Starry Night", date: "1889" } }
+  - wait_for: { id: find_artist }
+  - pause: { secs: 0.5 }
+  - screenshot: inspector_stars
+  - drag: { id: zoom_canvas, from: [114, 50], to: [108, 180], steps: 5 }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Vincent van Gogh", title: "The Starry Night", date: "1889" } }
+  - pinch: { id: zoom_canvas, scale: 4 }
+  - drag: { id: zoom_canvas, from: [36, 105], to: [192, 110], steps: 8 }
+  - assert_text: { id: viewer_ready, key: zoom_level, args: { value: "4.0" } }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Vincent van Gogh", title: "The Starry Night", date: "1889" } }
+  - toolbar: { item: photo_info, on: false }
+  - pause: { secs: 0.6 }
+  - assert_missing: { id: details_page }
+  - assert_text: { id: viewer_ready, key: zoom_level, args: { value: "4.0" } }
+  - toolbar: { item: fit }
+  - drag: { id: zoom_canvas, from: [36, 105], to: [192, 110], steps: 8 }
+  - pause: { secs: 1.6 }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Katsushika Hokusai", title: "The Great Wave off Kanagawa", date: "1830" } }
+  - nav_back: {}
+  - wait_for: { id: art_count }

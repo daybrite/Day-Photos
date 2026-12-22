@@ -1,0 +1,66 @@
+# Requires the 25,000-work museum-v1 collection. Never open Device or Library.
+on_failure: stop
+flow:
+  - wait_for: { id: art, timeout_secs: 40 }
+  - tap: { id: art }
+  - wait_for: { id: "photo:0" }
+  - assert_text: { id: heading, key: art }
+  - pause: { secs: 1.5 }
+  - screenshot: paintings
+  - double_tap: { id: "photo:0", only_on: [macos, windows, linux, web-dom] }
+  - tap: { id: "photo:0", only_on: [ios-uikit, android-material, harmony-arkui] }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - assert_visible: { id: art_title }
+  - pause: { secs: 0.5 }
+  - screenshot: painting
+  - pinch: { id: zoom_canvas, scale: 8 }
+  - pause: { secs: 0.4 }
+  - assert_text: { id: viewer_ready, key: zoom_level, args: { value: "8.0" } }
+  - drag: { id: zoom_canvas, from: [60, 70], to: [135, 110], steps: 5 }
+  - pause: { secs: 0.4 }
+  - screenshot: detail
+  - toolbar: { item: zoom_in }
+  - toolbar: { item: zoom_in }
+  - assert_text: { id: viewer_ready, key: zoom_level, args: { value: "32.0" } }
+  - toolbar: { item: zoom_out }
+  - assert_text: { id: viewer_ready, key: zoom_level, args: { value: "16.0" } }
+  - toolbar: { item: fit }
+  - assert_text: { id: viewer_ready, key: zoom_level, args: { value: "1.0" } }
+  - double_tap: { id: zoom_canvas }
+  - pause: { secs: 0.4 }
+  - screenshot: fill_detail
+  - toolbar: { item: next_photo }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - assert_text: { id: viewer_ready, key: zoom_level, args: { value: "1.0" } }
+  - toolbar: { item: next_photo }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Egypt, Roman Empire, late Tiberian", title: "Funerary Portrait of a Young Girl", date: "c. 25–37 CE" } }
+  - toolbar: { item: previous_photo }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - toolbar: { item: previous_photo }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Katsushika Hokusai", title: "The Great Wave off Kanagawa", date: "1830" } }
+  - toolbar: { item: edit_photo }
+  - wait_for: { id: dimensions, timeout_secs: 30 }
+  - nav_back: {}
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - nav_back: {}
+  - wait_for: { id: art_count }
+  - assert_missing: { id: previous }
+  - assert_missing: { id: next }
+  - assert_missing: { id: counter }
+  - assert_text: { id: art_count, key: art_count, args: { count: "25000" } }
+  - scroll_to: { id: gallery, edge: bottom }
+  - wait_for: { id: "photo:24999", timeout_secs: 40 }
+  - pause: { secs: 1 }
+  - screenshot: last_works
+  - double_tap: { id: "photo:24999", only_on: [macos, windows, linux, web-dom] }
+  - tap: { id: "photo:24999", only_on: [ios-uikit, android-material, harmony-arkui] }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - assert_visible: { id: art_title }
+  - nav_back: {}
+  - wait_for: { id: "photo:24999" }
+  - toolbar: { item: "day::search", text: "Monet" }
+  - pause: { secs: 1 }
+  - wait_for: { id: "photo:0" }
+  - screenshot: artist

@@ -1,0 +1,15 @@
+[storefront.metadata]
+name = "Day Photos"
+subtitle = "A local photo library"
+short = "Browse pictures, crop, resize and export JPEG copies."
+description = "Import still images, try filters and keep separate copies of your edits. On native hosts, exchange managed copies with your own WebDAV folder."
+keywords = ["photos", "crop", "resize"]
+release-notes = "Initial development preview."
+
+[storefront.metadata.fr]
+name = "Day Photos"
+subtitle = "Une photothèque locale"
+short = "Parcourez, recadrez et redimensionnez vos images. Exportez des copies JPEG."
+description = "Importez des images, essayez des filtres et enregistrez des copies. Sur les appareils natifs, échangez vos copies avec votre dossier WebDAV."
+keywords = ["photos", "recadrage", "taille"]
+release-notes = "Première version de démonstration."

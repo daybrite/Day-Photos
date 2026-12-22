@@ -1,0 +1,52 @@
+# Public Art only. Inspect the selected border before opening the viewer.
+name: gallery-sections
+on_failure: stop
+flow:
+  - wait_for: { id: "photo:0", timeout_secs: 45 }
+  - assert_text: { id: art_count, key: art_count, args: { count: "25000" } }
+  - tap: { id: "photo:1", only_on: [macos, windows, linux, web-dom] }
+  - assert_missing: { id: viewer_ready }
+  - pause: { secs: 0.6 }
+  - screenshot: collection-selected
+  - toolbar: { item: larger_thumbnails }
+  - pause: { secs: 0.5 }
+  - screenshot: collection-larger
+  - toolbar: { item: smaller_thumbnails }
+  - menu: { key: smaller_thumbnails, only_on: [macos-appkit] }
+  - pause: { secs: 0.6 }
+  - screenshot: collection-smaller
+  - menu: { key: reset_thumbnails, only_on: [macos-appkit] }
+  - key: { key: Escape, only_on: [macos, linux, windows] }
+  - select: { id: art_group, index: 1 }
+  - wait_for: { id: "group_header:0", timeout_secs: 40 }
+  - pause: { secs: 1 }
+  - screenshot: collection-artists
+  - scroll_to: { id: gallery, edge: bottom }
+  - wait_for: { id: "photo:24999", timeout_secs: 40 }
+  - pause: { secs: 1 }
+  - screenshot: collection-artists-last
+  # The second header is 4,909 works above the end, outside the recycle margin.
+  - select: { id: art_group, index: 5 }
+  - wait_for: { id: "photo:0", timeout_secs: 40 }
+  - scroll_to: { id: gallery, edge: bottom }
+  - wait_for: { id: "photo:24999", timeout_secs: 40 }
+  - assert_visible: { id: "group_header:1" }
+  - assert_missing: { id: "group_header:0" }
+  - pause: { secs: 0.7 }
+  - screenshot: collection-pinned
+  - select: { id: art_group, index: 2 }
+  - pause: { secs: 2 }
+  - screenshot: collection-medium
+  - toolbar: { item: "day::search", text: "Monet" }
+  - pause: { secs: 1 }
+  - wait_for: { id: "photo:0" }
+  - screenshot: collection-filter
+  - double_tap: { id: "photo:0", only_on: [macos, windows, linux, web-dom] }
+  - tap: { id: "photo:0", only_on: [ios-uikit, android-material, harmony-arkui] }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - assert_visible: { id: art_title }
+  - nav_back: {}
+  - wait_for: { id: "photo:0" }
+  - select: { id: art_group, index: 0 }
+  - pause: { secs: 1 }
+  - assert_missing: { id: "group_header:0" }

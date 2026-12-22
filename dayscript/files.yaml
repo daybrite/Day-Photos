@@ -1,0 +1,44 @@
+# Desktop only. Use an isolated data directory. Exercise Day’s file-dialog test responses.
+flow:
+  - wait_for: { id: samples }
+  - pause: { secs: 0.5 }
+  - tap: { id: samples }
+  - wait_for: { id: "photo:0" }
+  - assert_text: { id: heading, key: samples }
+  - double_tap: { id: "photo:0", only_on: [macos, windows, linux, web-dom] }
+  - tap: { id: "photo:0", only_on: [ios-uikit, android-material, harmony-arkui] }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - toolbar: { item: edit_photo }
+  - wait_for: { id: dimensions, timeout_secs: 30 }
+  - toolbar: { item: rotate }
+  - wait_for: { id: dimensions, timeout_secs: 30 }
+  - toolbar: { item: export_jpeg }
+  - pause: { secs: 4 }
+  - assert_presented: {}
+  - respond: { path: "day-photos-roundtrip.jpg" }
+  - pause: { secs: 0.5 }
+  - nav_back: {}
+  - wait_for: { id: viewer_ready }
+  - nav_back: {}
+  - wait_for: { id: heading }
+  - toolbar: { item: import_files }
+  - assert_presented: {}
+  - respond: { path: "day-photos-roundtrip.jpg" }
+  - pause: { secs: 2 }
+  - assert_text: { id: heading, key: library }
+  - assert_text: { id: status, key: imported, args: { count: "1", skipped: "0" } }
+  - wait_for: { id: "photo:0" }
+  - pause: { secs: 0.5 }
+  - toolbar: { item: "day::search", text: "not-the-fixture" }
+  - pause: { secs: 0.5 }
+  - screenshot: no_file_match
+  - wait_for: { id: empty }
+  - assert_text: { id: empty, key: no_matches }
+  - toolbar: { item: "day::search", text: "roundtrip 900 jpeg" }
+  - wait_for: { id: "photo:0" }
+  - double_tap: { id: "photo:0", only_on: [macos, windows, linux, web-dom] }
+  - tap: { id: "photo:0", only_on: [ios-uikit, android-material, harmony-arkui] }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - toolbar: { item: edit_photo }
+  - wait_for: { id: dimensions, timeout_secs: 30 }
+  - assert_text: { id: dimensions, key: resolution, args: { width: "900", height: "1200" } }

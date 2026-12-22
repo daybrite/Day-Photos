@@ -1,0 +1,37 @@
+# Public art, default Fill double-tap preference.
+on_failure: stop
+flow:
+  - wait_for: { id: art_count, timeout_secs: 30 }
+  - wait_for: { id: "photo:0" }
+  - double_tap: { id: "photo:0", only_on: [macos, windows, linux, web-dom] }
+  - tap: { id: "photo:0", only_on: [ios-uikit, android-material, harmony-arkui] }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - pause: { secs: 0.5 }
+  - double_tap: { id: zoom_canvas }
+  - pause: { secs: 0.4 }
+  - screenshot: fill_window
+  - double_tap: { id: zoom_canvas }
+  - pause: { secs: 0.4 }
+  - assert_text: { id: viewer_ready, key: zoom_level, args: { value: "1.0" } }
+  - double_tap: { id: zoom_canvas }
+  - toolbar: { item: fit }
+  - pause: { secs: 0.4 }
+  - assert_text: { id: viewer_ready, key: zoom_level, args: { value: "1.0" } }
+  # Android delivers a drag on the same press that recognizes a double tap.
+  - pinch: { id: zoom_canvas, scale: 2 }
+  - assert_text: { id: viewer_ready, key: zoom_level, args: { value: "2.0" } }
+  - double_tap: { id: zoom_canvas }
+  - drag: { id: zoom_canvas, from: [120, 120], to: [121, 120], steps: 1 }
+  - pause: { secs: 0.4 }
+  - assert_text: { id: viewer_ready, key: zoom_level, args: { value: "1.0" } }
+  - tap: { id: zoom_canvas }
+  - pause: { secs: 0.5 }
+  - double_tap: { id: zoom_canvas }
+  - pause: { secs: 0.4 }
+  - screenshot: double_zoom
+  - double_tap: { id: zoom_canvas }
+  - pause: { secs: 0.4 }
+  - screenshot: double_fit
+  - tap: { id: zoom_canvas }
+  - pause: { secs: 0.5 }
+  - assert_text: { id: viewer_ready, key: zoom_level, args: { value: "1.0" } }

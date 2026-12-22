@@ -1,0 +1,13 @@
+[package]
+name = "day-piece-image-browser"
+version.workspace = true
+edition = "2024"
+publish = false
+
+[dependencies]
+day = { package = "day-app", version = "0.*" }
+
+[features]
+dom = []
+winui = []
+xaml = []

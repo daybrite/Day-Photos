@@ -1,0 +1,9 @@
+/build
+/target
+/museum/museum-v1/
+/museum/masters/
+/.cargo/config.toml
+DayApp.local.xcconfig
+.DS_Store
+
+__pycache__/

@@ -1,0 +1,39 @@
+# Requires the 25,000-work catalog. Search stays scoped to Artist after find_artist.
+on_failure: stop
+flow:
+  - wait_for: { id: art_count, timeout_secs: 20 }
+  - wait_for: { id: "photo:0" }
+  - double_tap: { id: "photo:0", only_on: [macos, windows, linux, web-dom] }
+  - tap: { id: "photo:0", only_on: [ios-uikit, android-material, harmony-arkui] }
+  - wait_for: { id: viewer_ready, timeout_secs: 20 }
+  - toolbar: { item: photo_info, on: true }
+  - wait_for: { id: details_page }
+  - pause: { secs: 0.6 }
+  - screenshot: information
+  - tap: { id: find_artist }
+  - wait_for: { id: art_count }
+  - wait_for: { id: "photo:0" }
+  - pause: { secs: 0.5 }
+  - screenshot: related
+  - toolbar: { item: "day::search", text: "Hieronymus Bosch" }
+  - wait_for: { id: "photo:0" }
+  - pause: { secs: 0.5 }
+  - assert_text: { id: art_count, key: art_count, args: { count: "30" } }
+  - screenshot: bosch
+  - double_tap: { id: "photo:0", only_on: [macos, windows, linux, web-dom] }
+  - tap: { id: "photo:0", only_on: [ios-uikit, android-material, harmony-arkui] }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Hieronymus Bosch", title: "The Garden of Earthly Delights", date: "c. 1490–1510" } }
+  - nav_back: {}
+  - wait_for: { id: art_count }
+  - toolbar: { item: "day::search", text: "Breughel" }
+  - pause: { secs: 0.8 }
+  - assert_text: { id: art_count, key: art_count, args: { count: "126" } }
+  - screenshot: brueghel
+  - toolbar: { item: "day::search", text: "Pieter Bruegel the Elder" }
+  - pause: { secs: 0.8 }
+  - assert_text: { id: art_count, key: art_count, args: { count: "42" } }
+  - double_tap: { id: "photo:0", only_on: [macos, windows, linux, web-dom] }
+  - tap: { id: "photo:0", only_on: [ios-uikit, android-material, harmony-arkui] }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Pieter Bruegel the Elder", title: "Netherlandish Proverbs", date: "1559" } }

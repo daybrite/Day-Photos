@@ -1,0 +1,26 @@
+# Only generated landscapes. Never navigate to a personal library for screenshots.
+flow:
+  - wait_for: { id: samples }
+  - pause: { secs: 0.5 }
+  - tap: { id: samples }
+  - wait_for: { id: "photo:0" }
+  - assert_text: { id: heading, key: samples }
+  - pause: { secs: 2 }
+  # Allow the software-emulated ArkUI renderer to paint the first page.
+  - pause: { secs: 24, only_on: [harmony-arkui] }
+  - assert_no_placeholders: {}
+  - screenshot: gallery
+  - double_tap: { id: "photo:0", only_on: [macos, windows, linux, web-dom] }
+  - tap: { id: "photo:0", only_on: [ios-uikit, android-material, harmony-arkui] }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - toolbar: { item: edit_photo }
+  - wait_for: { id: preview }
+  - select: { id: crop, index: 1 }
+  - select: { id: filter, index: 1 }
+  - select: { id: size, index: 1 }
+  - wait_for: { id: dimensions, timeout_secs: 45 }
+  - assert_text: { id: dimensions, key: resolution, args: { width: "450", height: "450" } }
+  - pause: { secs: 0.5 }
+  - assert_visible: { id: dimensions }
+  - screenshot: editor
+  - toolbar: { item: reset }

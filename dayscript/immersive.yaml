@@ -1,0 +1,38 @@
+# Public art only. Use tablet width so the inspector can stay open.
+on_failure: stop
+flow:
+  - wait_for: { id: art_count, timeout_secs: 30 }
+  - wait_for: { id: "photo:0" }
+  - double_tap: { id: "photo:0", only_on: [macos, windows, linux, web-dom] }
+  - tap: { id: "photo:0", only_on: [ios-uikit, android-material, harmony-arkui] }
+  - wait_for: { id: viewer_ready, timeout_secs: 30 }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Katsushika Hokusai", title: "The Great Wave off Kanagawa", date: "1830" } }
+  - toolbar: { item: photo_info, on: true }
+  - wait_for: { id: details_page }
+  - pause: { secs: 1 }
+  - screenshot: before_tap
+  - tap: { id: zoom_canvas }
+  - assert_visible: { id: zoom_canvas }
+  - pause: { secs: 1.4 }
+  - assert_missing: { id: details_page }
+  - assert_missing: { id: art_title }
+  - assert_missing: { id: viewer_ready }
+  - screenshot: photo_only
+  - drag: { id: zoom_canvas, from: [192, 110], to: [36, 105], steps: 8, velocity: [-1250, 0] }
+  - pause: { secs: 0.12 }
+  - screenshot: gliding
+  - pause: { secs: 2.6 }
+  - screenshot: photo_next
+  - pinch: { id: zoom_canvas, scale: 2 }
+  - pause: { secs: 0.6 }
+  - screenshot: zoom_edges
+  - pan: { id: zoom_canvas, by: [-180, 20], steps: 7 }
+  - pause: { secs: 0.4 }
+  - screenshot: panned_edges
+  - tap: { id: zoom_canvas }
+  - pause: { secs: 1.4 }
+  - assert_visible: { id: zoom_canvas }
+  - wait_for: { id: details_page }
+  - assert_text: { id: art_title, key: art_caption, args: { artist: "Vincent van Gogh", title: "The Starry Night", date: "1889" } }
+  - assert_text: { id: viewer_ready, key: zoom_level, args: { value: "2.0" } }
+  - screenshot: restored

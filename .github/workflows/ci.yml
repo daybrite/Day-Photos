@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+  pull_request:
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      day-main:
+        description: Test Day main on a manual branch run
+        type: boolean
+        default: false
+  schedule:
+    - cron: "45 23 * * *"
+      timezone: America/New_York
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    uses: daybrite/actions/.github/workflows/dayapp.yml@v1
+    permissions:
+      contents: write
+      actions: read
+      pages: write
+      id-token: write
+    secrets: inherit
+    with:
+      targets: all
+      # The collection API is on Day main. The app convention keeps tags
+      # and releases on the checked-in crates.io lock and matching CLI.
+      day-deps: ${{ (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && 'main' || 'app' }}
+      preflight-checks: fmt clippy test
+      # The portable walkthrough uses generated landscapes. Other scripts
+      # require the optional museum catalog or an authorized device library.
+      scripts: dayscript/demo.yaml
+      themes: light dark
+      locales: en fr
+      # Keep strict linting while the prototype lacks a store privacy URL.
+      lint: false
+      target-setup: |
+        macos-appkit, macos-gtk, macos-qt, ios-uikit, android-material, linux-gtk, linux-qt, windows-winui, harmony-arkui, web-dom: "$DAY_BIN" lint --strict --allow store-missing-field
+      app-id: dev.daybrite.dayphotos
+      deploy-web: true
