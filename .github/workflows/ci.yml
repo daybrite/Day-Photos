@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       day-main:
-        description: Test Day main on a manual branch run
+        description: Test Day main on a manual run
         type: boolean
         default: false
   schedule:
@@ -31,9 +31,10 @@ jobs:
     secrets: inherit
     with:
       targets: all
-      # The collection API is on Day main. The app convention keeps tags
-      # and releases on the checked-in crates.io lock and matching CLI.
-      day-deps: ${{ (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && 'main' || 'app' }}
+      # Pushes to main and pull requests test Day main, and so does a manual run
+      # with day-main selected. Every other run resolves the newest published
+      # crates and the matching CLI. This sample commits no Cargo.lock.
+      day-deps: ${{ (inputs.day-main || github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && 'main' || 'published' }}
       preflight-checks: fmt clippy test
       # The portable walkthrough uses generated landscapes. Other scripts
       # require the optional museum catalog or an authorized device library.

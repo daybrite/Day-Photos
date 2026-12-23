@@ -24,7 +24,7 @@ Library searches file names, formats, dimensions and identifiers. Device searche
 
 ## Running it
 
-This development version uses Day's new collection API. Until a Day release includes it, use `day patch --local ../day` with the sibling Day checkout, then run `day launch -t macos-appkit`. The local patch and development lock stay separate from the crates.io release lock. Substitute any target listed in [Day.toml](Day.toml). The optional deprecated `windows-xaml` backend also works when selected explicitly. Use the Day CLI matching the framework in Cargo.lock for release work. This prototype has no release pipeline. See [VALIDATION.md](VALIDATION.md) for tested environments and limitations.
+This development version uses Day's new collection API. Until a Day release includes it, use `day patch --local ../day` with the sibling Day checkout, then run `day launch -t macos-appkit`. The repository commits no `Cargo.lock`, so a clean checkout resolves the newest compatible published crates. Substitute any target listed in [Day.toml](Day.toml). The optional deprecated `windows-xaml` backend also works when selected explicitly. Use the Day CLI that matches the Day release the build resolves. This prototype has no release pipeline. See [VALIDATION.md](VALIDATION.md) for tested environments and limitations.
 
 | Control | Behavior |
 | --- | --- |
@@ -53,14 +53,13 @@ The protocol is an append-only union of content hashes under `day-photos-v1`. It
 
 ## Development
 
-The [CI workflow](.github/workflows/ci.yml) calls [daybrite/actions](https://github.com/daybrite/actions) for every target in `Day.toml`. Pushes to `main` and pull requests exercise Day main. Nightly runs check published dependencies. Tags, releases and default manual runs use the checked-in crates.io lock and matching Day CLI. Select **day-main** on a manual branch run to test the development framework.
+The [CI workflow](.github/workflows/ci.yml) calls [daybrite/actions](https://github.com/daybrite/actions) for every target in `Day.toml`. Pushes to `main` and pull requests exercise Day main. Nightly runs, tags, releases and default manual runs resolve the newest compatible published crates and use the matching Day CLI. Select **day-main** on a manual run to test the development framework.
 
 CI captures the generated Landscapes walkthrough in English and French, in light and dark appearances. It needs neither a device photo library nor the optional artwork downloads.
 
-- `cargo metadata --locked --format-version 1`
 - `cargo fmt --all --check`
-- `cargo clippy --workspace --all-targets --locked -- -D warnings`
-- `cargo test --workspace --locked -- --nocapture` requires permission to bind an ephemeral loopback WebDAV test server. Tests use temporary libraries.
+- `cargo clippy --workspace --all-targets -- -D warnings`
+- `cargo test --workspace -- --nocapture` requires permission to bind an ephemeral loopback WebDAV test server. Tests use temporary libraries.
 - `day lint --strict --allow store-missing-field` allows the missing store privacy URL while the prototype is unpublished.
 - `day launch -t macos-appkit --script dayscript/demo.yaml --capture-size window` exercises the generated gallery and checks the rendered dimensions. Use a dedicated test host for `dayscript/save.yaml`, which adds a generated copy. Run `dayscript/device.yaml` on a populated simulator with Photos access. Neither script captures the device library. On macOS GTK, `DAY_DATA_DIR="$PWD/build/test-catalog" day launch -t macos-gtk --script dayscript/files.yaml` verifies a round trip with scripted dialogs and an isolated catalog.
 

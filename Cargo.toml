@@ -1,3 +1,9 @@
+[workspace]
+members = ["crates/day-part-photo-library", "crates/day-piece-image-browser"]
+
+[workspace.package]
+version = "0.1.0"
+
 [package]
 name = "day-photos"
 version.workspace = true
@@ -69,13 +75,6 @@ undocumented_unsafe_blocks = "warn"
 # `unwrap()` aborts the app with no explanation. Return the error, or use `expect("…")` with the
 # invariant that makes the failure impossible. Tests are exempt (clippy.toml).
 unwrap_used = "warn"
-
-
-[workspace]
-members = ["crates/day-part-photo-library", "crates/day-piece-image-browser"]
-
-[workspace.package]
-version = "0.1.0"
 
 # Keep the collection layout and Cocoa bridge responsive in interactive
 # debug builds. Leave debug assertions and the application debugger enabled.

@@ -3,11 +3,11 @@ updates:
   - package-ecosystem: cargo
     directory: "/"
     schedule:
-      interval: cron
-      cronjob: "12 4 * * *"
+      interval: weekly
+      day: wednesday
     cooldown:
       default-days: 0
-    versioning-strategy: lockfile-only
+    versioning-strategy: increase-if-necessary
     allow:
       - dependency-type: all
     groups:

@@ -6,4 +6,7 @@
 DayApp.local.xcconfig
 .DS_Store
 
+# A clean sample build resolves the latest compatible crates.
+/Cargo.lock
+
 __pycache__/
